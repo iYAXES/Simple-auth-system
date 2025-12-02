@@ -27,15 +27,16 @@ class MyApp extends ConsumerWidget {
         useMaterial3: true,
       ),
       home: user.when(
-        data: (data) {
-          if (data == null) {
+        data: (value) {
+          if (value == null) {
             return WelcomeScreen();
           }
-          return ProfileScreen();
+          return ProfileScreen(user: value);
         },
         error: (error, stackTrace) => Text('Unable to load App'),
         loading: () => Center(child: CircularProgressIndicator()),
       ),
+       
     );
   }
 }

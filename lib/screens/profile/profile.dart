@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:users_authen/models/user_model.dart';
 import 'package:users_authen/services/auth_service.dart';
 import 'package:users_authen/shared/styled_button.dart';
 import 'package:users_authen/shared/styled_text.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, required this.user});
 
+final UserModel user;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,6 +23,9 @@ class ProfileScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             StyledHeading('Profile'),
+            
+            StyledBodyText('Welcome, ${user.email}'),
+            SizedBox(height: 16),
             StyledButton(
               onPressed: () {
                 AuthService.signOut();
