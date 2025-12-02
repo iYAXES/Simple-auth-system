@@ -13,34 +13,28 @@ void main() async {
   runApp(ProviderScope(child: const MyApp()));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AsyncValue<UserModel?> user = ref.watch(authProvider); 
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: Consumer(
-        builder: (context, ref, child) {
-          final AsyncValue<UserModel?> user = ref.watch(authProvider);
-
-          return user.when(
-            data: (value) {
-              if (value == null) {
-                return WelcomeScreen();
-              }
-              return ProfileScreen();
-            },
-            error: (error, stackTrace) =>
-                Center(child: Text('Unable to load App data')),
-            loading: () => Center(child: CircularProgressIndicator()),
-          );
+      home: user.when(
+        data: (data) {
+          if (data == null) {
+            return WelcomeScreen();
+          }
+          return ProfileScreen();
         },
+        error: (error, stackTrace) => Text('Unable to load App'),
+        loading: () => Center(child: CircularProgressIndicator()),
       ),
     );
   }
